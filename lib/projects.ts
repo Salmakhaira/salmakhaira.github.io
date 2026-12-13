@@ -26,6 +26,7 @@ function readAll(): Project[] {
         hasBody: content.trim().length > 0,
       };
     })
+    .filter((p) => !p.hidden)
     .sort((a, b) => a.order - b.order);
 }
 

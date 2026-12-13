@@ -55,13 +55,13 @@ export const capabilities: Capability[] = [
   {
     title: 'Machine Learning & Predictive Analytics',
     text: 'Applying machine learning and predictive models to identify patterns, understand user behavior, and solve analytical problems',
-    proof: 'Project: Product Recommender · Smart Buffet',
+    proof: 'Project: Product Recommender · Crowd Counting',
     icon: 'brain',
   },
   {
     title: 'Data & Web Solutions',
     text: 'Developing data-driven applications with database integration, automated workflows, validation, and reporting features',
-    proof: 'Project: Branch Sales · Pandu SKD · Bendahara',
+    proof: 'Project: Branch Sales · Market Size · Bendahara',
     icon: 'screen',
   },
 ];

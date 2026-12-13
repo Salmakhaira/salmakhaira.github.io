@@ -31,6 +31,8 @@ export type ProjectMeta = {
   /** Lower number = shown first. Projects with `featured` appear on the homepage. */
   order: number;
   featured?: number;
+  /** true keeps the project off the site (no card, no page) until it is ready. */
+  hidden?: boolean;
   tools: string[];
   meta?: { k: string; v: string }[];
   glance?: { problem: string; did: string; result: string };

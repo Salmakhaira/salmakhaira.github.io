@@ -10,7 +10,7 @@ export const site = {
   email: 'khairaalmuna8@gmail.com',
   github: 'https://github.com/Salmakhaira',
   linkedin: 'https://linkedin.com/in/salmakhaira',
-  cv: '/CV-GRADUATE-SALMA.pdf',
+  cv: '/CV_Salma_Khaira_Almuna.pdf',
   url: 'https://salmakhaira.github.io',
   description:
     'Salma Khaira Almuna — Data Analyst & BI Developer in Jakarta. Dashboards, reporting systems and data automation with Python, SQL, Looker Studio, Power BI, Tableau and Next.js + Supabase.',
@@ -79,7 +79,17 @@ export const experience = [
     ],
   },
   {
-    period: 'Feb 2025 – Jan 2026',
+    period: 'Mar 2026 – Apr 2026',
+    company: 'DataAnnotation.Tech',
+    role: 'Data Annotator',
+    location: 'Remote',
+    points: [
+      'Evaluated 100+ AI-generated responses for accuracy, clarity, relevance and consistency against quality guidelines.',
+      'Compared AI-generated outputs to identify inconsistencies and opportunities for improvement.',
+    ],
+  },
+  {
+    period: 'Feb 2025 – Feb 2026',
     company: 'PT Tangkas Cipta Optimal (TACO)',
     role: 'Data Analyst Intern — Procurement',
     location: 'Jakarta',
@@ -105,6 +115,14 @@ export const education = {
   gpa: '3.32 / 4.00',
   text: "I'm a Computer Science graduate specializing in Data Science from BINUS University. I work across data analysis, business intelligence, and reporting automation, with hands-on experience turning complex business data into actionable insights and practical solutions. Beyond analytics, I enjoy building data-driven applications that solve real-world problems.",
 };
+
+export const research = [
+  {
+    title: 'Optimizing Cardiovascular Disease Risk Assessment with Machine Learning Models',
+    meta: 'Co-author & presenter · The 5th ICE3IS International Conference',
+    text: 'Data preprocessing, EDA, feature engineering, model development and evaluation to identify the best-performing model.',
+  },
+];
 
 export const tools = [
   'Python',

@@ -18,7 +18,7 @@ npm run build      # static site in ./out
 | Name, intro, links, experience, stats, certifications, tools | `lib/site.ts` |
 | Projects (one file each) | `content/projects/*.mdx` |
 | Screenshots | `public/images/projects/<slug>/…` |
-| CV | `public/CV-GRADUATE-SALMA.pdf` |
+| CV | `public/CV_Salma_Khaira_Almuna.pdf` (`CV-GRADUATE-SALMA.pdf` is a copy kept so old links still work) |
 | Colours | `app/globals.css` → `@theme` (`--color-accent` is the amber) |
 
 ## Add or update a project

@@ -2,7 +2,7 @@ import { CompactCard, FeaturedCard } from '@/components/Cards';
 import Contact from '@/components/Contact';
 import { Container, Em, Eyebrow, Heading, Icon, Pill } from '@/components/ui';
 import { getFeatured, getProjects, toCard } from '@/lib/projects';
-import { capabilities, certifications, education, experience, ribbon, site, stats, tools } from '@/lib/site';
+import { capabilities, certifications, education, experience, research, ribbon, site, stats, tools } from '@/lib/site';
 
 export default function Home() {
   const featured = getFeatured().map(toCard);
@@ -165,7 +165,18 @@ export default function Home() {
               ))}
             </ul>
           </div>
-          <div className="min-w-0 flex-[1_1_360px] rounded-3xl border border-line bg-surface p-6 sm:p-7">
+          <div className="flex min-w-0 flex-[1_1_360px] flex-col gap-5">
+          <div className="rounded-3xl bg-navy p-6 text-white sm:p-7">
+            <h3 className="text-lg font-extrabold">Research &amp; publication</h3>
+            {research.map((r) => (
+              <div key={r.title} className="mt-3">
+                <p className="text-[15px] leading-snug font-bold">{r.title}</p>
+                <p className="mt-1.5 text-[13px] font-semibold text-accent">{r.meta}</p>
+                <p className="mt-2 text-[13.5px] leading-relaxed text-on-navy">{r.text}</p>
+              </div>
+            ))}
+          </div>
+          <div className="rounded-3xl border border-line bg-surface p-6 sm:p-7">
             <h3 className="mb-2 text-lg font-extrabold text-navy">Certifications</h3>
             <ul>
               {certifications.map((c) => (
@@ -179,6 +190,7 @@ export default function Home() {
                 </li>
               ))}
             </ul>
+          </div>
           </div>
         </Container>
       </section>

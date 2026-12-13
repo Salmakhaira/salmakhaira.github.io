@@ -1,0 +1,87 @@
+---
+title: Procurement Performance Analytics
+summary: A five-page Looker Studio dashboard tracking spend, savings, vendor performance and lead time — fed by a Python ETL that merges 15+ Excel workbooks.
+category: Business Intelligence
+tags: [Data Automation]
+year: "2025"
+domain: Procurement
+order: 2
+featured: 2
+tools: [Looker Studio, Python, SQL, Excel]
+meta:
+  - { k: Data, v: "30,000+ records (public demo: 1,000 simulated POs)" }
+glance:
+  problem: Procurement data lived in scattered, manually maintained spreadsheets, so late deliveries and process bottlenecks surfaced only after the fact.
+  did: Built a Python ETL that merges 15+ workbooks, modelled the procurement KPIs and designed a five-page self-serve dashboard.
+  result: The reporting cycle — from data pull to finished report — went from about a day to 30–60 minutes, and the dashboard showed only 50.7% of deliveries arrive on time.
+stats:
+  - { v: "≤ 1 hr", l: "reporting cycle, down from ~1 day" }
+  - { v: "30K+", l: procurement records processed }
+  - { v: "500+", l: vendors covered }
+  - { v: "50.7%", l: on-time delivery (simulated data) }
+highlight: { v: "~1 day → 30–60 min", l: from data pull to finished report }
+links:
+  - { label: Open the dashboard, href: "https://datastudio.google.com/reporting/c05fdc81-bd87-4cd1-8ee5-ee697cb2c333" }
+overview: "Procurement data lived in scattered spreadsheets, so late deliveries and bottlenecks only showed up after they had caused delays. I automated the data pipeline and built a five-page dashboard that stakeholders explore on their own."
+contributions:
+  - {"h": "Data automation", "p": "Python ETL that merges 15+ Excel workbooks and cleans codes, dates and vendor names."}
+  - {"h": "KPI modelling", "p": "Saving %, lead time by process stage, on-time delivery rate and spend by category."}
+  - {"h": "Dashboard design", "p": "Five pages, from executive summary to transaction detail, with shared filters."}
+  - {"h": "Stakeholder input", "p": "Gathered requirements from 20+ stakeholders across procurement."}
+gallery:
+  - {"src": "/images/projects/procurement-analytics/lead-time.png", "alt": "Lead Time page: lead time per process stage by company, on-time delivery 50.7%, monthly trend and lead time by location", "caption": "Lead Time page: where the days go, and how many deliveries arrive late. Public demo on 1,000 simulated POs."}
+visual: { type: image, src: /images/projects/procurement-analytics/executive-summary.png, alt: "Executive Summary page: 1,000 POs, 1.27T spend, 119.2M saving, 8.4% average saving, 18-day lead time, 50.7% on-time rate, plus spend trend and composition charts" }
+---
+
+<Section n="01" eyebrow="Problem & objectives" title="Procurement was" em="running blind">
+
+Purchasing data lived in scattered, manually maintained spreadsheets. Basic questions — where is the money going, which vendors perform, how much are we saving, why do orders arrive late — had no quick answer, and problems were noticed only after they had caused delays.
+
+**The goal:** one self-serve dashboard where procurement stakeholders monitor spend, savings, vendor performance and delivery speed, filterable by company, division, location and category.
+
+<Note>The public dashboard runs on 1,000 simulated, anonymised purchase orders. The internal version was built on 30,000+ real records.</Note>
+
+</Section>
+
+<Section n="02" eyebrow="Approach & tools" title="From scattered files to" em="a decision tool">
+
+<Tools items={["Python", "SQL", "Excel", "Looker Studio"]} />
+
+<Decisions items={[
+  { h: "Automate the pipeline", p: "A Python ETL pulls 15+ Excel workbooks into one reporting dataset, then cleans, validates and standardises codes, dates and vendor names." },
+  { h: "Model the metrics that matter", p: "Saving %, lead time by process stage, on-time delivery rate and spend by company, category and OPEX/CAPEX." },
+  { h: "Five pages, one story", p: "Executive Summary → Vendor Performance → Lead Time → Cost Saving → Transaction Detail, each moving from headline KPIs to drill-down." },
+  { h: "Self-serve filters", p: "Consistent cross-page filters let stakeholders slice any view by company, division, location or category without asking an analyst." }
+]} />
+
+
+</Section>
+
+<Section n="03" eyebrow="Results & key findings" title="What the data" em="revealed" dark>
+
+<Results items={[
+  { v: "50.7%", text: "of deliveries arrive on time — nearly half are late, a risk hidden behind otherwise healthy-looking spend." },
+  { v: "~18 days", text: "for both urgent and normal orders: the urgent flag delivers no real speed-up. Most of the cycle sits in negotiation and final-price approval." }
+]} />
+
+<Table
+  title="What I’d recommend"
+  head={["Finding", "Recommendation"]}
+  rows={[
+    ["Urgent orders are not faster", "Audit the urgent-order workflow — fix the fast-track path or stop treating it as a lever."],
+    ["Negotiation & approval dominate lead time", "Target those stages first; it is the fastest route to a better on-time rate."],
+    ["Spend concentrated in a few vendors, mostly OPEX", "Review concentration to renegotiate volume discounts and reduce dependency risk."]
+  ]}
+/>
+
+</Section>
+
+<Section n="04" eyebrow="Impact" title="From a day of manual work to" em="under an hour">
+
+<Cards items={[
+  "Data pulling, merging, cleaning, visualisation and reporting now take 30–60 minutes instead of about a day.",
+  "Stakeholders open one dashboard instead of chasing spreadsheets — no analyst needed in the loop.",
+  "“Deliveries feel slow” became evidence: half are late, the urgent flag is broken, and the stage to fix first is known."
+]} />
+
+</Section>

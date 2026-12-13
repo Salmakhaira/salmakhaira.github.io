@@ -1,0 +1,52 @@
+---
+title: Product Recommendation System — Sentiment + Sales Prediction
+summary: Combines a deep-learning sentiment model on 11,000+ Indonesian Shopee reviews with an XGBoost sales model to recommend products, served as a Streamlit app.
+category: Machine Learning
+tags: [Data Analytics]
+year: ""
+domain: E-commerce · NLP
+order: 4
+featured: 4
+tools: [Python, TensorFlow / Keras, XGBoost, scikit-learn, Sastrawi, Web scraping, Streamlit]
+glance:
+  problem: Thousands of informal, slang-heavy Indonesian product reviews held useful signal but were too messy to turn into product decisions.
+  did: Scraped and cleaned 11,000+ Shopee electronics reviews, trained and compared sentiment and sales models, and served the result as a Streamlit app.
+  result: The DNN sentiment model reached 97.2% accuracy and an F1 of 0.986 on the test set, the best of four models compared. Negative reviews remain the hard case, since only about 3% of reviews are negative.
+stats:
+  - { v: "11K+", l: reviews collected }
+  - { v: "97.2%", l: "sentiment accuracy (DNN, test set)" }
+  - { v: "4", l: sentiment models compared }
+highlight: { v: "97.2%", l: sentiment accuracy on the test set }
+links:
+  - { label: Live demo, href: "https://smart-sales-recommender.streamlit.app/" }
+  - { label: GitHub, href: "https://github.com/Salmakhaira/Product-Sales-Recommendation" }
+overview: "Indonesian product reviews are full of slang and abbreviations, which makes them hard to use for decisions. I combined a sentiment model with a sales model to recommend products, and deployed the result as a web app."
+contributions:
+  - {"h": "Data collection", "p": "Scraped and cleaned 11,000+ Shopee electronics reviews with Sastrawi and TF-IDF."}
+  - {"h": "Model comparison", "p": "Compared several sentiment and sales models before keeping the best of each."}
+  - {"h": "Two-model pipeline", "p": "A deep neural network scores sentiment and XGBoost predicts sales performance."}
+  - {"h": "Deployment", "p": "Shipped as a Streamlit app that anyone can use without running code."}
+gallery:
+  - {"src": "/images/projects/product-recommender/model-comparison.png", "alt": "Sentiment model comparison: F1-score and ROC-AUC for Logistic Regression, Random Forest, SVM and DNN", "caption": "Four sentiment models compared: the DNN had the best F1 (0.986). Only about 3% of reviews are negative, so catching them is the hard part: 7 of 39 in the test set."}
+visual: { type: image, src: /images/projects/product-recommender/app.png, alt: "Streamlit app home: Product Recommendation System with Product Analysis, Statistics Dashboard and About tabs" }
+---
+
+<Section n="01" eyebrow="Problem & objectives" title="Useful signal," em="messy text">
+
+Indonesian e-commerce reviews are informal, full of slang and abbreviations. The goal was to turn them into sentiment that can be measured, combine it with sales behaviour, and recommend products on that basis.
+
+</Section>
+
+<Section n="02" eyebrow="Approach & tools" title="From scraped reviews to" em="a live app">
+
+<Tools items={["Python", "TensorFlow / Keras", "XGBoost", "scikit-learn", "Sastrawi", "Streamlit"]} />
+
+<Decisions items={[
+  { h: "Collect and clean", p: "Scraped 11,000+ Shopee electronics reviews, then normalised the Indonesian text with Sastrawi and TF-IDF features." },
+  { h: "Compare models", p: "Evaluated several sentiment models and several sales classifiers side by side before keeping the best of each." },
+  { h: "Two models, one decision", p: "A deep neural network classifies sentiment; an XGBoost model predicts sales performance. Both feed the recommendation." },
+  { h: "Ship it", p: "Deployed as a Streamlit app so anyone can explore sentiment trends and recommendations without running code." }
+]} />
+
+
+</Section>

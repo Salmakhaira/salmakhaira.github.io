@@ -1,0 +1,97 @@
+---
+title: British Airways Customer Review Analysis
+summary: Turned 7+ years of scraped passenger reviews into an interactive Tableau dashboard that shows where satisfaction breaks down — by service dimension and aircraft.
+category: Data Analytics
+tags: [Business Intelligence]
+year: ""
+domain: Airline customer experience
+order: 5
+tools: [Python, requests, BeautifulSoup, Tableau, Statistical analysis]
+meta:
+  - { k: Context, v: British Airways virtual experience (Forage) }
+glance:
+  problem: Years of public passenger reviews were unstructured, so there was no clear view of what drives satisfaction or where it breaks down.
+  did: Scraped and structured the reviews with Python, analysed ratings by service dimension and aircraft, and built a filterable Tableau dashboard.
+  result: Inflight entertainment is the weakest dimension at 1.4 / 5; the Boeing 747-400 is the highest-rated aircraft at 4.7.
+stats:
+  - { v: "7+ yrs", l: of reviews }
+  - { v: "6", l: service dimensions compared }
+  - { v: "1,324", l: reviews across the 10 aircraft groups }
+  - { v: "1.4 / 5", l: inflight entertainment }
+links:
+  - { label: View on Tableau, href: "https://public.tableau.com/app/profile/salma.khaira.almuna/viz/portofolio_projects/Dashboard1" }
+overview: "Years of passenger reviews were unstructured, so it was unclear which parts of the service disappoint most. I scraped and analysed the reviews and built a Tableau dashboard to explore them."
+contributions:
+  - {"h": "Web scraping", "p": "Collected 7+ years of reviews with requests and BeautifulSoup."}
+  - {"h": "Data structuring", "p": "Split reviews into six rating dimensions and extracted aircraft, traveller type and route."}
+  - {"h": "Analysis", "p": "Ranked service dimensions and aircraft by average rating."}
+  - {"h": "Dashboard", "p": "Built an interactive Tableau view that non-technical stakeholders can filter."}
+visual: { type: mock, name: aircraft }
+---
+
+<Section n="01" eyebrow="Problem & objectives" title="Thousands of opinions," em="no single view">
+
+Passengers leave detailed public reviews that score the airline on several service dimensions. In raw form the feedback can’t answer simple questions: which parts of the experience consistently disappoint, and does satisfaction differ by aircraft?
+
+**The goal:** one analysis that ranks service dimensions and aircraft, presented so a non-technical stakeholder can explore it.
+
+</Section>
+
+<Section n="02" eyebrow="Approach & tools" title="From web pages to" em="a dashboard">
+
+<Tools items={["Python", "requests", "BeautifulSoup", "Tableau"]} />
+
+<Decisions items={[
+  { h: "Collect", p: "Scraped 7+ years of public reviews with requests and BeautifulSoup, keeping both the text and the star ratings." },
+  { h: "Structure", p: "Split each review into the six rating dimensions, standardised dates and extracted aircraft, traveller type and route." },
+  { h: "Analyse", p: "Compared average scores across dimensions and aircraft to find where ratings cluster high or low." },
+  { h: "Visualise", p: "Built an interactive Tableau dashboard so stakeholders can filter satisfaction without touching the data." }
+]} />
+
+</Section>
+
+<Section n="03" eyebrow="Results & key findings" title="Where satisfaction" em="breaks down" dark>
+
+<Bars
+  title="Average rating by service dimension"
+  note="Out of 5."
+  max={5}
+  items={[
+    { label: "Cabin staff service", value: 3.3 },
+    { label: "Ground service", value: 3.0 },
+    { label: "Seat comfort", value: 2.9 },
+    { label: "Value for money", value: 2.8 },
+    { label: "Food & beverages", value: 2.4 },
+    { label: "Inflight entertainment", value: 1.4 }
+  ]}
+/>
+
+<Bars
+  title="Average overall rating by aircraft"
+  note="Out of 5 · number of reviews in brackets."
+  max={5}
+  items={[
+    { label: "Boeing 747-400", value: 4.7, sub: "(97)" },
+    { label: "Boeing 747", value: 4.4, sub: "(67)" },
+    { label: "Boeing 787", value: 4.4, sub: "(55)" },
+    { label: "Boeing 777", value: 4.4, sub: "(177)" },
+    { label: "A320", value: 4.3, sub: "(263)" },
+    { label: "Various", value: 4.1, sub: "(329)" },
+    { label: "A380", value: 4.0, sub: "(124)" },
+    { label: "A319", value: 3.8, sub: "(69)" },
+    { label: "Boeing 777-200", value: 3.8, sub: "(80)" },
+    { label: "A321", value: 3.6, sub: "(63)" }
+  ]}
+/>
+
+</Section>
+
+<Section n="04" eyebrow="Impact" title="Anecdote replaced by" em="ranked evidence">
+
+<Cards items={[
+  "Inflight entertainment is the clearest single lever — the lowest-rated dimension by a wide margin.",
+  "The Boeing 747-400 is the passenger favourite, worth protecting in fleet and cabin decisions.",
+  "A self-serve dashboard lets a service team find where to act without an analyst in the loop."
+]} />
+
+</Section>

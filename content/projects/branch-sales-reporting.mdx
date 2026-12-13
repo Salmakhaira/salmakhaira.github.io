@@ -1,0 +1,69 @@
+---
+title: Branch Sales Reporting & Monitoring
+summary: Digitised a manual, Excel-based weekly sales reporting process — 10+ linked workbooks replaced by one web system with locked weekly submissions, a reason behind every revised number, and a national recap that builds itself.
+category: Business Intelligence
+tags: [Data & Web, Data Automation]
+year: "2026"
+status: In pilot
+domain: Sales operations
+order: 1
+featured: 1
+tools: [Next.js 14, TypeScript, Tailwind CSS, Supabase, PostgreSQL · RLS, ExcelJS, Power Automate]
+meta:
+  - { k: Users, v: "Branch · Head office · Admin" }
+glance:
+  problem: Weekly branch sales reporting ran manually through 10+ linked Excel workbooks — broken links, formulas copied by hand and no record of who changed what.
+  did: Digitised the whole flow into one web system — grid or Excel upload, weekly locks, reason-required revisions and an automatic national recap.
+  result: Manual consolidation is gone — the national recap builds itself and every change is traceable. Now in pilot.
+stats:
+  - { v: "10+ → 1", l: linked workbooks replaced by one system }
+  - { v: Auto, l: "national recap, no manual consolidation" }
+  - { v: "100%", l: revisions logged with a reason }
+  - { v: 2 ways in, l: "web grid or the branch’s own Excel file" }
+overview: "Weekly branch sales were reported through 10+ linked Excel workbooks, with broken links, hand-copied formulas and no record of who changed a number. I replaced them with one web system that branches report into and head office monitors."
+contributions:
+  - {"h": "Process analysis", "p": "Mapped the Excel flow from branch file to meeting sheet and traced where errors entered."}
+  - {"h": "Easy input", "p": "Built an Excel-like grid, plus upload of the branch's existing file, checked by the same rules."}
+  - {"h": "Traceable data", "p": "Submitted weeks lock, and every later change needs a reason that head office reviews."}
+  - {"h": "Automatic recap", "p": "Defined formulas once, so the national recap and Excel export build themselves."}
+gallery:
+  - {"src": "/images/projects/branch-sales-reporting/reason-modal.webp", "alt": "Reason-for-change dialog shown when a submitted figure is edited", "caption": "Editing a submitted week asks for a reason. Dummy data."}
+  - {"src": "/images/projects/branch-sales-reporting/change-log.webp", "alt": "Change log listing every revised figure with its reason and review status", "caption": "Head office reviews every change: before, after and why. Dummy data."}
+visual: { type: image, src: /images/projects/branch-sales-reporting/cover.webp, alt: "Summary page: branch submission status by week, with dummy data" }
+---
+
+<Section n="01" eyebrow="Before → after" title="From 10+ workbooks to" em="one system">
+
+Weekly sales reporting ran by hand through linked Excel files. Links broke, formulas were copied manually, and nobody could tell who changed a number or why.
+
+<BeforeAfter
+  before={["Branch Excel files", "Branch templates", "Linked national recap", "Meeting sheet"]}
+  after={["Web input or Excel upload", "Locked weekly data", "Automatic national recap"]}
+/>
+
+</Section>
+
+<Section n="02" eyebrow="What I built" title="Three things that" em="fixed it">
+
+<Decisions items={[
+  { h: "Easy input", p: "Branches type into an Excel-like grid or upload the file they already use — no new template to learn." },
+  { h: "Locked, traceable data", p: "Submitted weeks lock. Any later change needs a reason and is logged for head office to review." },
+  { h: "Automatic recap", p: "Formulas live in one place, so the national recap and Excel export build themselves — no manual consolidation." }
+]} />
+
+
+</Section>
+
+<Section n="03" eyebrow="Results" title="What changed for" em="the team" dark>
+
+<Table
+  head={["", "Before (Excel)", "Now (web system)"]}
+  rows={[
+    ["National recap", "Copied and linked by hand across 10+ files", "Built automatically"],
+    ["Change tracking", "No record of who changed what", "Every change logged with who, when and why"],
+    ["Formula errors", "Broken links (#REF!) and wrong-week formulas", "Formulas defined once, used everywhere"],
+    ["Branch input", "Re-keyed into templates", "Web grid or upload the existing Excel file"]
+  ]}
+/>
+
+</Section>

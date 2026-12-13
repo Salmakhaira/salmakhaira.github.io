@@ -1,0 +1,76 @@
+---
+title: Bendahara — Family Cash-Flow App
+summary: A mobile-first web app for a family's voluntary fund. Members can see the balance, donation programs and monthly reports without logging in, and only the treasurer can change the books. Every change is logged by the database itself.
+category: Data & Web
+tags: []
+year: "2026"
+domain: Shared-fund bookkeeping
+order: 7
+tools: [Next.js 14, Supabase, PostgreSQL · RLS, Vercel, PWA]
+meta:
+  - { k: Type, v: Personal project · in use }
+  - { k: Users, v: "Family members · treasurer" }
+glance:
+  problem: A voluntary family fund runs on trust. Members want to see where every rupiah came from and went, but only the treasurer should be able to change the records.
+  did: Built a web app members can install on their phones. It has read-only pages for members and a login-only treasurer area, plus donation programs with targets, printable monthly reports, Excel import and WhatsApp sharing.
+  result: Edit rights are enforced in the database, not just hidden in the UI. Every add, edit and delete is logged automatically to a history members can read, and 17 automated tests cover the import and reporting logic.
+stats:
+  - { v: "2 roles", l: "members read · treasurer writes" }
+  - { v: "Every edit", l: "logged by a database trigger" }
+  - { v: "17", l: automated tests, no database needed }
+  - { v: "6", l: versions shipped in one month }
+highlight: { v: "Every edit", l: logged and visible to members }
+links:
+  - { label: GitHub, href: "https://github.com/Salmakhaira/Bendahara_admin" }
+overview: "A voluntary family fund depends on trust: every member should see where the money went, but only the treasurer should change the records. I built a phone-friendly web app that does exactly that."
+contributions:
+  - {"h": "Access control", "p": "Write rights are enforced in the database with row-level security, not just hidden in the UI."}
+  - {"h": "Audit trail", "p": "A database trigger logs every add, edit and delete to a history that members can read."}
+  - {"h": "Programs & reports", "p": "Donation programs with targets, plus printable monthly reports."}
+  - {"h": "Data import", "p": "Excel/CSV import that validates dates, amounts and running totals."}
+visual: { type: mock, name: cash-ledger }
+---
+
+<Section n="01" eyebrow="Problem & objectives" title="Every rupiah," em="traceable">
+
+Our extended family keeps a voluntary fund. There are no fixed dues: money comes in as donations and goes out to help family members, for example when someone is sick, or for shared projects. Because the fund relies on goodwill, members need to see the balance and every transaction. The treasurer needs a simple way to keep the records without passing spreadsheets around.
+
+**The goal:** one link that any family member can open on a phone to check the balance and records, with no account needed. The books can change only through the treasurer's login, and every change leaves a trace.
+
+</Section>
+
+<Section n="02" eyebrow="Approach & tools" title="Open to read," em="locked to write">
+
+<Tools items={["Next.js 14", "Supabase", "PostgreSQL · RLS", "Supabase Storage", "Vercel", "read-excel-file", "PWA"]} />
+
+<Decisions items={[
+  { h: "Permissions in the database", p: "Row-level security and an admins table decide who can write. The key the browser uses can only read, so hiding a button is never the only thing standing in the way of an edit." },
+  { h: "A history nobody can edit", p: "A database trigger writes every insert, update and delete to a log that members can read and no one can delete. A bulk import appears as one combined entry instead of hundreds of rows." },
+  { h: "Programs with targets", p: "Each donation or payout can be tagged to a program, such as medical aid or a prayer-room renovation. Members can see how much each program has raised, how much has been paid out and how much is left." },
+  { h: "Old records in, backups out", p: "The treasurer can import past records from an Excel template or a CSV file. The importer checks dates, amounts and running totals before saving, and the app's own backup file can be imported again." },
+  { h: "Built for older members", p: "A bottom menu on phones and plain Indonesian labels. The site can be installed on the home screen, monthly reports can be printed or saved as PDF, and balance updates can be shared to WhatsApp without naming any donor." }
+]} />
+
+</Section>
+
+<Section n="03" eyebrow="Results" title="Running, tested," em="and cheap to keep" dark>
+
+<Results items={[
+  { v: "17", text: "automated tests cover the import parser, filters, program summaries, history grouping and WhatsApp messages. They run without a Supabase connection." },
+  { v: "6", text: "versions shipped in about a month, adding monthly reports, donation programs, Excel import, WhatsApp sharing and home-screen install." },
+  { v: "Rp 0", text: "hosting cost: the app runs on the free tiers of Vercel and Supabase. A daily scheduled ping keeps the free database from pausing when no one uses it." }
+]} />
+
+<Cards items={[
+  "Members can check the balance and every transaction without creating an account or remembering a password.",
+  "Transfer-proof photos are limited to images up to 5 MB and are shrunk on the phone before upload.",
+  "Keeping the treasurer as the only writer, enforced by the database, makes the records easier for every member to trust."
+]} />
+
+<Note>
+
+The visual above uses dummy data. The live app holds real family records, so it is not linked here.
+
+</Note>
+
+</Section>

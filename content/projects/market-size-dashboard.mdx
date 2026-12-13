@@ -1,0 +1,60 @@
+---
+title: Spare-Part Market Size Dashboard
+summary: Market size against actual sales across 12 linked filters, a scenario calculator with Excel export, and actual sales synced automatically from the sales database.
+category: Business Intelligence
+tags: [Data & Web]
+year: "2026"
+status: In pilot
+domain: After-sales parts
+order: 3
+featured: 3
+tools: [Next.js, TypeScript, Supabase, PostgreSQL, Chart.js, SheetJS, ExcelJS]
+glance:
+  problem: Spare-part market size was calculated in Excel workbooks while actual sales sat in a separate sales system, so the two could not be compared in one view.
+  did: Built a dashboard and calculator on Next.js + Supabase with validated Excel parsers and an hourly actual-sales sync from the sales database.
+  result: Parsers matched the source workbooks line by line — 0 discrepancies across 525 part rows and 60 customer rows. Now in pilot.
+stats:
+  - { v: "0", l: discrepancies vs source workbooks }
+  - { v: "525", l: part rows validated line by line }
+  - { v: "12", l: linked filters }
+  - { v: "Hourly", l: actual-sales sync }
+highlight: { v: "0 discrepancies", l: across 525 part rows }
+overview: "Spare-part market size was calculated in Excel while actual sales sat in a separate sales system, so the two were never compared in one view. I built a dashboard and scenario calculator that puts them side by side."
+contributions:
+  - {"h": "Validated parsers", "p": "Excel uploads are checked line by line against the source workbooks before use."}
+  - {"h": "12 linked filters", "p": "Year, area, customer group, product, model and more, several of them cascading."}
+  - {"h": "Scenario calculator", "p": "Adjust assumptions per part or in bulk, then export the summary to Excel."}
+  - {"h": "Hourly sync", "p": "Actual sales come from the sales database automatically, with manual upload as a fallback."}
+visual: { type: mock, name: market-bars }
+---
+
+<Section n="01" eyebrow="Problem & objectives" title="Two numbers that" em="never met">
+
+Market size was calculated in Excel workbooks, while actual sales lived in the sales system. There was no single view to compare the two by year, area, customer group, product or model.
+
+**The goal:** one dashboard where both numbers sit side by side, can be sliced any way, and stay current without manual uploads.
+
+</Section>
+
+<Section n="02" eyebrow="Approach & tools" title="Built around" em="trustworthy inputs">
+
+<Tools items={["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Chart.js", "SheetJS", "ExcelJS"]} />
+
+<Decisions items={[
+  { h: "Validated parsers first", p: "Uploads for the calculator template, customer & UIO data and actual sales are parsed against the original workbooks before anything reaches the dashboard." },
+  { h: "12 linked filters", p: "Year, month, area, business area, customer group, customer, PSS, product, model unit, component, material description and material — several of them cascading." },
+  { h: "Scenario calculator", p: "Quick mode for one part, bulk mode to adjust assumptions and see the effect on totals; checked parts collect into a summary that exports to Excel." },
+  { h: "Sync instead of upload", p: "Actual sales are pulled from the sales database on an hourly schedule; manual upload remains only as a fallback." }
+]} />
+
+
+</Section>
+
+<Section n="03" eyebrow="Results" title="Matches the source," em="line by line" dark>
+
+<Results items={[
+  { v: "0", text: "discrepancies between the parsers and the original workbooks across 525 part rows and 60 customer rows." },
+  { v: "Hourly", text: "actual-sales refresh from the sales database, with coverage rules checked against the existing sales report." }
+]} />
+
+</Section>

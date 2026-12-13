@@ -1,0 +1,98 @@
+---
+title: Sales Management Dashboard
+summary: A two-page Power BI report that tracks sales against budget, then drills into the categories, products, customers and cities behind the number.
+category: Business Intelligence
+tags: []
+year: ""
+domain: Sales
+order: 9
+tools: [Power BI, DAX, Power Query]
+meta:
+  - { k: Type, v: Personal project }
+  - { k: Pages, v: "Sales Overview · Customer Details" }
+glance:
+  problem: Sales, budget, product and customer figures usually live in separate tables, so answering "are we on target, and why?" means stitching several reports together.
+  did: Built a two-page Power BI report — a sales-vs-budget overview and a customer-by-month detail matrix — driven by shared year, month, city, category and product filters.
+  result: "In 2020, sales reached 16.35M against a 15.3M budget (+1.05M, about 6.9% above target), almost triple 2019's 5.84M, with bikes still making up 93.9% of revenue."
+stats:
+  - { v: "16.35M", l: sales in 2020 }
+  - { v: "+6.9%", l: above the 15.3M budget }
+  - { v: "2.8×", l: sales growth from 2019 to 2020 }
+  - { v: "93.9%", l: of 2020 revenue from bikes }
+highlight: { v: "+6.9%", l: sales vs budget in 2020 }
+links:
+  - { label: View live dashboard, href: "https://app.powerbi.com/view?r=eyJrIjoiZTI5YjE5NmMtMGQxOS00ZDQ0LTljMTYtMDBmOWFhZDBjMGU4IiwidCI6IjM0ODViOTYzLTgyYmEtNGE2Zi04MTBmLWI1Y2MyMjZmZjg5OCIsImMiOjEwfQ%3D%3D" }
+overview: "A sales manager needs to know quickly whether sales are on budget, and why. I built a two-page Power BI report that starts with the budget gap and then drills into products, customers and cities."
+contributions:
+  - {"h": "KPI vs budget", "p": "Sales, budget and variance in one card, with a green or red indicator."}
+  - {"h": "Trend analysis", "p": "Monthly sales against budget show which months ran ahead or behind plan."}
+  - {"h": "Drill-down", "p": "Top 10 customers and products, category split, city map and a customer × month matrix."}
+  - {"h": "Interactive filters", "p": "Year and month buttons, plus city, category and product slicers across both pages."}
+visual: { type: image, src: /images/sales-dashboard.png, alt: "Power BI Sales Overview page: sales vs budget KPI, sales by category, top 10 customers and products, monthly sales vs budget and a city map" }
+---
+
+<Section n="01" eyebrow="Problem & objectives" title="Are we on target," em="and why?">
+
+A sales manager needs two answers fast: whether sales are ahead of or behind budget, and what is driving the gap. With sales, budget, product and customer data in separate tables, that usually takes several reports.
+
+**The goal:** a report that shows performance against budget first, then lets the reader drill into the products, customers and cities behind the number — down to which customer bought in which month.
+
+</Section>
+
+<Section n="02" eyebrow="Approach & tools" title="Two pages," em="one set of filters">
+
+<Tools items={["Power BI", "DAX", "Power Query"]} />
+
+<Decisions items={[
+  { h: "KPI card against budget", p: "Total sales sits next to the budget and the variance, with a green or red arrow and border showing whether the period is above or below target." },
+  { h: "Sales vs budget by month", p: "A two-line trend shows which months ran ahead of plan and which fell behind, instead of only the yearly total." },
+  { h: "Where the revenue comes from", p: "Sales by product category, the top 10 customers and the top 10 products explain what sits behind the headline number." },
+  { h: "Customer Details page", p: "A customer × month matrix with heat-map shading shows when each customer bought and how much, with monthly totals along the bottom." },
+  { h: "Filters that follow the question", p: "Year and month buttons along the top, plus slicers for customer city, category, sub-category and product name, apply across both pages." },
+  { h: "Geography at a glance", p: "A map of sales by customer city shows where buyers are concentrated." }
+]} />
+
+</Section>
+
+<Section n="03" eyebrow="Results" title="What the 2020 view" em="shows" dark>
+
+<Results items={[
+  { v: "+1.05M", text: "above budget for the year: 16.35M in sales against a 15.3M target." },
+  { v: "2.8×", text: "growth on 2019, when sales were 5.84M and almost entirely bikes (99.95%). Accessories and clothing only appear from 2020." },
+  { v: "6 of 10", text: "of the top-selling products were mountain bike models, each selling over 900K. The next best products, touring and road bikes, sold around 400K each." }
+]} />
+
+<Bars
+  title="Monthly sales, 2020"
+  note="From the Customer Details page totals, in thousands. Sales more than doubled from January to December."
+  max={1900}
+  unit="K"
+  items={[
+    { label: "Jan", value: 858 },
+    { label: "Feb", value: 771 },
+    { label: "Mar", value: 1050 },
+    { label: "Apr", value: 1046 },
+    { label: "May", value: 1285 },
+    { label: "Jun", value: 1643 },
+    { label: "Jul", value: 1372 },
+    { label: "Aug", value: 1551 },
+    { label: "Sep", value: 1447 },
+    { label: "Oct", value: 1673 },
+    { label: "Nov", value: 1781 },
+    { label: "Dec", value: 1874 }
+  ]}
+/>
+
+<Cards items={[
+  "Sales ran well ahead of budget in May–June and October–November, and fell below plan in July, September and December. The second half brought in 59% of the year's sales.",
+  "Customer revenue is spread out: the top 10 customers each bought between roughly 9.6K and 11.5K, so no single buyer dominates. They are repeat buyers, ordering in 3 to 6 different months of the year.",
+  "Since revenue relies so heavily on bikes, accessories (4.1%) and clothing (about 2%) are the clearest room to grow — for example by cross-selling to the repeat customers on the Customer Details page."
+]} />
+
+<Note>
+
+Budget figures exist only for 2020 and the first half of 2021, and 2021 data covers January only, so the sales-vs-budget variance is meaningful for the 2020 view. The 2019 and 2021 views are best read for sales mix and top customers and products.
+
+</Note>
+
+</Section>

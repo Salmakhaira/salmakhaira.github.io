@@ -1,0 +1,30 @@
+---
+title: Crowd Counting with CNN
+summary: A multi-column CNN that turns a crowd photo into a density map and estimates the head count, with a test error of about 7.6 people per image.
+category: Machine Learning
+tags: []
+year: "2024"
+domain: Computer vision
+order: 10
+tools: [Python, PyTorch, MCNN, OpenCV, SciPy]
+meta:
+  - { k: Type, v: Academic project }
+  - { k: Dataset, v: ShanghaiTech Part B }
+overview: "Counting people in a crowded public space by hand is slow and inaccurate. I trained a multi-column CNN that turns a photo into a density map and estimates the head count from it."
+contributions:
+  - {"h": "Data preparation", "p": "Converted ShanghaiTech head annotations into Gaussian density maps for training."}
+  - {"h": "Model", "p": "Implemented a multi-column CNN (MCNN) in PyTorch, with three columns for small, medium and large heads."}
+  - {"h": "Training", "p": "Combined loss weighting the density map (0.8) and the total count (0.2), trained for 15 epochs."}
+  - {"h": "Evaluation", "p": "Measured mean absolute error on separate validation and test sets."}
+stats:
+  - { v: "7.63", l: mean absolute error on the test set (people per image) }
+  - { v: "7.27", l: best validation MAE }
+  - { v: "15", l: training epochs }
+highlight: { v: "MAE 7.63", l: people per test image }
+links:
+  - { label: GitHub, href: "https://github.com/Salmakhaira/Crowd-Counting-Deep-Learning" }
+  - { label: Project poster, href: "/images/projects/crowd-counting/poster.png" }
+gallery:
+  - {"src": "/images/projects/crowd-counting/training-curves.png", "alt": "Training and validation loss and MAE over 15 epochs", "caption": "Loss and MAE drop fast and level off, with validation tracking training (no clear overfitting)."}
+visual: { type: image, src: /images/projects/crowd-counting/density-map.png, alt: "Street crowd photo with 195 annotated people next to its density map" }
+---

@@ -19,8 +19,15 @@ export const metadata: Metadata = {
     description: site.description,
     url: site.url,
     siteName: site.name,
-    images: ['/images/profile.png'],
+    images: [{ url: '/images/og.png', width: 1200, height: 630, alt: `${site.name} — ${site.role} portfolio` }],
     type: 'website',
+    locale: 'en_US',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${site.name} — ${site.role}`,
+    description: site.description,
+    images: ['/images/og.png'],
   },
 };
 

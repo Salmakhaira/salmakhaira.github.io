@@ -8,6 +8,7 @@ import { mdxComponents } from '@/components/mdx';
 import { Arrow, Container, Tag } from '@/components/ui';
 import { ProjectVisual } from '@/components/Visuals';
 import { getNext, getProject, getProjects } from '@/lib/projects';
+import { site } from '@/lib/site';
 
 export function generateStaticParams() {
   return getProjects().map((p) => ({ slug: p.slug }));
@@ -19,7 +20,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const p = getProject(slug);
   if (!p) return {};
-  return { title: p.title, description: p.summary };
+  // Link previews show the project's own screenshot when it has one.
+  const image = p.visual?.type === 'image' ? { url: p.visual.src, alt: p.visual.alt } : { url: '/images/og.png', width: 1200, height: 630, alt: p.title };
+  const title = `${p.title} — ${site.name}`;
+  return {
+    title: p.title,
+    description: p.summary,
+    alternates: { canonical: `/projects/${p.slug}/` },
+    openGraph: { title, description: p.summary, url: `/projects/${p.slug}/`, siteName: site.name, type: 'article', images: [image] },
+    twitter: { card: 'summary_large_image', title, description: p.summary, images: [image.url] },
+  };
 }
 
 /** Navy pill heading, one per block of the project sheet. */

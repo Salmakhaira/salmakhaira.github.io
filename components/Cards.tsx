@@ -61,8 +61,11 @@ export function CompactCard({ p }: { p: ProjectMeta }) {
           <span className="text-[13px] text-on-navy">{p.highlight.l}</span>
         </div>
       )}
-      <ProjectVisual visual={p.visual} compact />
-      <Link href={href(p)} className="mt-auto inline-flex min-h-[44px] items-center gap-2 text-[15px] font-extrabold text-white hover:text-accent">
+      {/* Same-height preview on every card, so the row lines up. */}
+      <div className="mt-auto flex h-[200px] items-start overflow-hidden rounded-2xl bg-white [&>*]:w-full">
+        <ProjectVisual visual={p.visual} compact fill />
+      </div>
+      <Link href={href(p)} className="inline-flex min-h-[44px] items-center gap-2 text-[15px] font-extrabold text-white hover:text-accent">
         {p.hasBody ? 'Read case study' : 'View project'} <Arrow />
       </Link>
     </article>

@@ -27,8 +27,8 @@ contributions:
   - {"h": "Hourly sync", "p": "Actual sales come from the sales database automatically, with manual upload as a fallback."}
 gallery:
   - {"src": "/images/projects/market-size-dashboard/calculator.png", "alt": "Market size calculator for one part: UIO, operating hours, replacement frequency and price give the yearly market size", "caption": "Scenario calculator: one part's market size, with the formula shown. Dummy data."}
-  - {"src": "/images/projects/market-size-dashboard/summary.png", "alt": "Summary table of market size by customer group, with customer type, branch, product and unit counts", "caption": "Summary by customer group, ready to export to Excel. Dummy data."}
-visual: { type: image, src: /images/projects/market-size-dashboard/market-vs-actual.png, alt: "Market size dashboard: filters, market size vs actual sales KPIs, yearly market size and market share charts, all with dummy data" }
+  - {"src": "/images/projects/market-size-dashboard/summary.png", "alt": "Summary table of market size by customer group, with customer type, branch, product and unit counts", "caption": "Summary by customer group, ready to export to Excel. Dummy data: brands, customers and branches are fictional."}
+visual: { type: image, src: /images/projects/market-size-dashboard/market-vs-actual.png, alt: "Market size dashboard: filters, market size vs actual sales KPIs, yearly market size and market share charts, all with dummy data and fictional names" }
 ---
 
 <Section n="01" eyebrow="Problem & objectives" title="Two numbers that" em="never met">
@@ -45,7 +45,7 @@ Market size was calculated in Excel workbooks, while actual sales lived in the s
 
 <Decisions items={[
   { h: "Validated parsers first", p: "Uploads for the calculator template, customer & UIO data and actual sales are parsed against the original workbooks before anything reaches the dashboard." },
-  { h: "12 linked filters", p: "Year, month, area, business area, customer group, customer, PSS, product, model unit, component, material description and material — several of them cascading." },
+  { h: "12 linked filters", p: "Year, month, area, business area, customer group, customer, sales rep, product, model unit, component, material description and material — several of them cascading." },
   { h: "Scenario calculator", p: "Quick mode for one part, bulk mode to adjust assumptions and see the effect on totals; checked parts collect into a summary that exports to Excel." },
   { h: "Sync instead of upload", p: "Actual sales are pulled from the sales database on an hourly schedule; manual upload remains only as a fallback." }
 ]} />

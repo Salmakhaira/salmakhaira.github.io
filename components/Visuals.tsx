@@ -199,7 +199,7 @@ export function ProjectVisual({ visual, compact = false, fill = false }: { visua
   if (!visual) return <Placeholder label="Screenshot coming soon" className={ph} />;
   if (visual.type === 'image')
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={visual.src} alt={visual.alt} loading="lazy" className={`w-full rounded-2xl border border-line bg-white ${fill ? 'h-[210px] object-cover object-top' : ''}`} />;
+    return <img src={visual.src} alt={visual.alt} loading="lazy" className={`w-full rounded-2xl border border-line bg-white ${fill ? 'h-[210px] object-cover object-left-top' : ''}`} />;
   if (visual.type === 'placeholder') return <Placeholder label={visual.label} className={ph} />;
   switch (visual.name) {
     case 'branch-summary':

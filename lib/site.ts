@@ -61,7 +61,7 @@ export const capabilities: Capability[] = [
   {
     title: 'Data & Web Solutions',
     text: 'Developing data-driven applications with database integration, automated workflows, validation, and reporting features',
-    proof: 'Project: Branch Sales · Market Size · Bendahara',
+    proof: 'Project: Branch Sales · Market Size · Kasflow',
     icon: 'screen',
   },
 ];

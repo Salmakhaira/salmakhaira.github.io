@@ -1,6 +1,6 @@
 ---
-title: Bendahara — Family Cash-Flow App
-summary: A mobile-first web app for a family's voluntary fund. Members can see the balance, donation programs and monthly reports without logging in, and only the treasurer can change the books. Every change is logged by the database itself.
+title: Kasflow — Cash Book for Community Organisations
+summary: A mobile-first web app where treasurers of mosques, neighbourhood associations and other groups record money in and out, and members follow the balance without an account. Each organisation gets its own cash book, and only its treasurers can change the records.
 category: Data & Web
 tags: []
 year: "2026"
@@ -8,68 +8,69 @@ domain: Shared-fund bookkeeping
 order: 7
 tools: [Next.js 14, Supabase, PostgreSQL · RLS, Vercel, PWA]
 meta:
-  - { k: Type, v: Personal project · in use }
-  - { k: Users, v: "Family members · treasurer" }
+  - { k: Type, v: Personal project · live }
+  - { k: Users, v: "Treasurers · organisation members" }
 glance:
-  problem: A voluntary family fund runs on trust. Members want to see where every rupiah came from and went, but only the treasurer should be able to change the records.
-  did: Built a web app members can install on their phones. It has read-only pages for members and a login-only treasurer area, plus donation programs with targets, printable monthly reports, Excel import and WhatsApp sharing.
-  result: Edit rights are enforced in the database, not just hidden in the UI. Every add, edit and delete is logged automatically to a history members can read, and 17 automated tests cover the import and reporting logic.
+  problem: Community funds run on trust. Members want to see where every rupiah came from and went, but only the treasurer should be able to change the records, and each organisation's books must stay separate.
+  did: Started as my family's fund app, then rebuilt it as Kasflow, a product any organisation can sign up for. Treasurers create a cash book, invite co-treasurers and share one link; members read without logging in, or with an access code for private books.
+  result: Separation between organisations, roles and private books is enforced in the database, not just hidden in the UI. Every add, edit and delete is logged automatically, and 20 automated tests plus a database test script check the logic and the access rules.
 stats:
-  - { v: "2 roles", l: "members read · treasurer writes" }
-  - { v: "Every edit", l: "logged by a database trigger" }
-  - { v: "17", l: automated tests, no database needed }
-  - { v: "6", l: versions shipped in one month }
-highlight: { v: "Every edit", l: logged and visible to members }
+  - { v: "Multi-org", l: "own cash book and link per organisation" }
+  - { v: "3 roles", l: "owner · treasurer · read-only member" }
+  - { v: "20", l: "automated tests, plus a database access-rule test" }
+  - { v: "Rp 0", l: "hosting cost on free tiers" }
+highlight: { v: "Every edit", l: "logged and visible to members" }
 links:
+  - { label: Live site, href: "https://bendahara-admin.vercel.app" }
   - { label: GitHub, href: "https://github.com/Salmakhaira/Bendahara_admin" }
-overview: "A voluntary family fund depends on trust: every member should see where the money went, but only the treasurer should change the records. I built a phone-friendly web app that does exactly that."
+overview: "Community funds depend on trust: every member should see where the money went, but only the treasurer should change the records. Kasflow gives each organisation a phone-friendly cash book that members can follow with one link."
 contributions:
-  - {"h": "Access control", "p": "Write rights are enforced in the database with row-level security, not just hidden in the UI."}
+  - {"h": "Multi-organisation access", "p": "Each cash book is isolated with row-level security; owners invite co-treasurers, and private books need an access code."}
   - {"h": "Audit trail", "p": "A database trigger logs every add, edit and delete to a history that members can read."}
-  - {"h": "Programs & reports", "p": "Donation programs with targets, plus printable monthly reports."}
-  - {"h": "Data import", "p": "Excel/CSV import that validates dates, amounts and running totals."}
-visual: { type: mock, name: cash-ledger }
+  - {"h": "Programs & reports", "p": "Fundraising programs with targets, plus printable monthly reports."}
+  - {"h": "Product basics", "p": "Landing page, self sign-up with email confirmation, password reset, privacy policy and terms."}
+visual: { type: image, src: /images/projects/bendahara/cover.webp, alt: "Kasflow landing page with an example cash book showing a balance and two entries (sample data)" }
 ---
 
 <Section n="01" eyebrow="Problem & objectives" title="Every rupiah," em="traceable">
 
-Our extended family keeps a voluntary fund. There are no fixed dues: money comes in as donations and goes out to help family members, for example when someone is sick, or for shared projects. Because the fund relies on goodwill, members need to see the balance and every transaction. The treasurer needs a simple way to keep the records without passing spreadsheets around.
+It started with our extended family's voluntary fund: money comes in as donations and goes out to help family members or shared projects. Because it relies on goodwill, members need to see the balance and every transaction, and the treasurer needs a simple way to keep the records without passing spreadsheets around. Mosques, neighbourhood associations, arisan groups and event committees have the same problem, so I rebuilt the app as **Kasflow**, open to any organisation.
 
-**The goal:** one link that any family member can open on a phone to check the balance and records, with no account needed. The books can change only through the treasurer's login, and every change leaves a trace.
+**The goal:** a treasurer signs up, creates a cash book and shares one link. Any member can open it on a phone to check the balance and records with no account needed. The books can change only through that organisation's treasurers, and every change leaves a trace.
 
 </Section>
 
 <Section n="02" eyebrow="Approach & tools" title="Open to read," em="locked to write">
 
-<Tools items={["Next.js 14", "Supabase", "PostgreSQL · RLS", "Supabase Storage", "Vercel", "read-excel-file", "PWA"]} />
+<Tools items={["Next.js 14", "Supabase Auth", "PostgreSQL · RLS", "Supabase Storage", "Vercel", "read-excel-file", "PWA"]} />
 
 <Decisions items={[
-  { h: "Permissions in the database", p: "Row-level security and an admins table decide who can write. The key the browser uses can only read, so hiding a button is never the only thing standing in the way of an edit." },
+  { h: "Permissions in the database", p: "Row-level security decides who can write, per cash book: owners and invited treasurers only. The key the browser uses can only read, so hiding a button is never the only thing standing in the way of an edit." },
+  { h: "Many organisations, one app", p: "Each cash book has its own address (/k/name). Data from one organisation is never visible to another's treasurers, and one account can own up to 10 books." },
+  { h: "Private books", p: "A book can be made private. Its access code is stored only as a hash and checked by the database on every read, so members enter it once on their own device." },
   { h: "A history nobody can edit", p: "A database trigger writes every insert, update and delete to a log that members can read and no one can delete. A bulk import appears as one combined entry instead of hundreds of rows." },
-  { h: "Programs with targets", p: "Each donation or payout can be tagged to a program, such as medical aid or a prayer-room renovation. Members can see how much each program has raised, how much has been paid out and how much is left." },
-  { h: "Old records in, backups out", p: "The treasurer can import past records from an Excel template or a CSV file. The importer checks dates, amounts and running totals before saving, and the app's own backup file can be imported again." },
-  { h: "Built for older members", p: "A bottom menu on phones and plain Indonesian labels. The site can be installed on the home screen, monthly reports can be printed or saved as PDF, and balance updates can be shared to WhatsApp without naming any donor." }
+  { h: "Built for volunteer treasurers", p: "Plain Indonesian labels, large type and a bottom menu on phones. Programs track targets, monthly reports print to PDF, past records import from Excel, and balance updates share to WhatsApp." }
 ]} />
 
 </Section>
 
-<Section n="03" eyebrow="Results" title="Running, tested," em="and cheap to keep" dark>
+<Section n="03" eyebrow="Results" title="Live, tested," em="and cheap to keep" dark>
 
 <Results items={[
-  { v: "17", text: "automated tests cover the import parser, filters, program summaries, history grouping and WhatsApp messages. They run without a Supabase connection." },
-  { v: "6", text: "versions shipped in about a month, adding monthly reports, donation programs, Excel import, WhatsApp sharing and home-screen install." },
+  { v: "20", text: "automated tests cover the import parser, filters, program summaries, history grouping and WhatsApp messages. A separate database script checks that organisations, roles and private books stay isolated." },
+  { v: "2", text: "stages: a family fund app (October 2026), then Kasflow for any organisation with sign-up, co-treasurers, private books, password reset, privacy policy and terms (December 2026)." },
   { v: "Rp 0", text: "hosting cost: the app runs on the free tiers of Vercel and Supabase. A daily scheduled ping keeps the free database from pausing when no one uses it." }
 ]} />
 
 <Cards items={[
   "Members can check the balance and every transaction without creating an account or remembering a password.",
   "Transfer-proof photos are limited to images up to 5 MB and are shrunk on the phone before upload.",
-  "Keeping the treasurer as the only writer, enforced by the database, makes the records easier for every member to trust."
+  "Keeping treasurers as the only writers, enforced by the database, makes the records easier for every member to trust."
 ]} />
 
 <Note>
 
-The visual above uses dummy data. The live app holds real family records, so it is not linked here.
+The image above is the public landing page; its example cash book uses sample figures. Organisations' own cash books are not shown here.
 
 </Note>
 

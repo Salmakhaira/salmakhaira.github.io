@@ -1,0 +1,33 @@
+name: Keep Streamlit demo awake
+
+# Streamlit Community Cloud puts apps to sleep after a stretch without
+# visitors. Visiting the demo every 6 hours keeps the "Live demo" link on the
+# Product Recommender page working without a wake-up screen.
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/wake-demo.mjs
+      - .github/workflows/keep-demo-awake.yml
+
+permissions:
+  contents: read
+
+jobs:
+  wake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright (not part of the site build)
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.48.2
+          npx playwright install --with-deps chromium
+      - name: Visit the demo
+        run: node scripts/wake-demo.mjs https://smart-sales-recommender.streamlit.app/

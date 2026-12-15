@@ -9,7 +9,7 @@ order: 9
 tools: [Power BI, DAX, Power Query]
 meta:
   - { k: Type, v: Personal project }
-  - { k: Data, v: "Kaggle sales data, 2019–2021" }
+  - { k: Data, v: "Sales and budget data, 2019–2020" }
   - { k: Pages, v: "Sales Overview · Customer Details" }
 glance:
   problem: Sales, budget, product and customer figures usually live in separate tables, so answering "are we on target, and why?" means stitching several reports together.
@@ -22,10 +22,10 @@ stats:
   - { v: "93.9%", l: of 2020 revenue from bikes }
 highlight: { v: "+6.9%", l: sales vs budget in 2020 }
 links:
-  - { label: View live dashboard, href: "https://app.powerbi.com/view?r=eyJrIjoiZTI5YjE5NmMtMGQxOS00ZDQ0LTljMTYtMDBmOWFhZDBjMGU4IiwidCI6IjM0ODViOTYzLTgyYmEtNGE2Zi04MTBmLWI1Y2MyMjZmZjg5OCIsImMiOjEwfQ%3D%3D" }
+  - { label: View live dashboard, href: "https://app.powerbi.com/view?r=eyJrIjoiMTYwODhlODktMGRiNy00ZmFmLTk4ODItMGNiOWNlN2RmYzdkIiwidCI6IjM0ODViOTYzLTgyYmEtNGE2Zi04MTBmLWI1Y2MyMjZmZjg5OCIsImMiOjEwfQ%3D%3D" }
 overview: "A sales manager needs to know quickly whether sales are on budget, and why. I built a two-page Power BI report that starts with the budget gap and then drills into products, customers and cities."
 contributions:
-  - {"h": "KPI vs budget", "p": "Sales, budget and variance in one card, with a green or red indicator."}
+  - {"h": "KPI vs budget", "p": "Sales, budget and variance in one card; the variance stays blank for periods without a budget instead of showing a misleading gain."}
   - {"h": "Trend analysis", "p": "Monthly sales against budget show which months ran ahead or behind plan."}
   - {"h": "Drill-down", "p": "Top 10 customers and products, category split, city map and a customer × month matrix."}
   - {"h": "Interactive filters", "p": "Year and month buttons, plus city, category and product slicers across both pages."}
@@ -92,7 +92,7 @@ A sales manager needs two answers fast: whether sales are ahead of or behind bud
 
 <Note>
 
-Budget figures exist only for 2020 and the first half of 2021, and 2021 data covers January only, so the sales-vs-budget variance is meaningful for the 2020 view. The 2019 and 2021 views are best read for sales mix and top customers and products.
+Budget figures exist only for 2020, so the variance is blank for 2019 rather than showing a false gain, and the incomplete 2021 data (January only) is filtered out of the report. The 2019 view is best read for sales mix and top customers and products.
 
 </Note>
 

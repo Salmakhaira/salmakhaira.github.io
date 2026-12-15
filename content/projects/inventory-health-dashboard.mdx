@@ -1,0 +1,101 @@
+---
+title: Inventory Health & Replenishment Dashboard
+summary: A four-page Power BI report that tells a distributor's planners what to reorder now, what is about to run out and where cash is stuck in stock that does not move — built on simulated data.
+category: Business Intelligence
+tags: [Data Analytics]
+year: "2026"
+domain: Inventory & replenishment
+order: 9
+tools: [Power BI, DAX, Python, pandas, NumPy]
+meta:
+  - { k: Type, v: Personal project }
+  - { k: Data, v: "Simulated: fictional FMCG distributor, 231 SKUs × 4 warehouses, Dec 2024 – Nov 2026" }
+  - { k: Pages, v: "Overview · Replenishment · Overstock & Dead Stock · ABC-XYZ" }
+glance:
+  problem: Planners at a distributor see stock-outs and overstock too late — after customers have been turned away or cash is already stuck in the warehouse.
+  did: Simulated two years of daily demand and stock for a fictional distributor in Python, computed ABC-XYZ classes, safety stock and reorder points, and built a four-page Power BI report on a star schema.
+  result: "On the simulated data, the report flags 164 of 736 positions to reorder, a 92.1% fill rate against a 95% target, and Rp 1.0 bn (16.8% of stock value) tied up in dead stock and overstock."
+stats:
+  - { v: "92.1%", l: "fill rate vs a 95% target (simulated)" }
+  - { v: "164 / 736", l: "SKU-warehouse positions to reorder" }
+  - { v: "Rp 1.0 bn", l: "tied up in dead stock and overstock" }
+  - { v: "68.8%", l: "supplier on-time in-full" }
+highlight: { v: "164 / 736", l: positions flagged to reorder (simulated) }
+links:
+  - { label: View on GitHub, href: "https://github.com/Salmakhaira/Inventory-Overview" }
+overview: "A distributor's planning team needs to know what to reorder now, what is about to run out and where cash is stuck in stock that does not move. I simulated two years of inventory data for a fictional FMCG distributor and built a Power BI report that answers those questions with safety stock, reorder points and an ABC-XYZ classification."
+contributions:
+  - {"h": "Data simulation", "p": "A seeded, day-by-day Python simulation of demand, purchase orders and stock for 736 SKU-warehouse positions."}
+  - {"h": "Replenishment logic", "p": "ABC-XYZ classes, safety stock, reorder point and min-max order quantities with EOQ for every position."}
+  - {"h": "Data model & DAX", "p": "Power BI star schema with measures for stock value, days of inventory, turnover, fill rate and supplier OTIF."}
+  - {"h": "Four-page report", "p": "Overview, replenishment list, overstock & dead stock, and an ABC-XYZ matrix with a policy per segment."}
+gallery:
+  - {"src": "/images/projects/inventory-health-dashboard/replenishment.webp", "alt": "Replenishment page: 164 positions to reorder, 33 out of stock, 47 at stock-out risk, 92.1% fill rate, 68.8% OTIF, a reorder list, monthly fill rate against the 95% target and supplier reliability", "caption": "Replenishment page: the reorder list, fill rate against target and supplier reliability."}
+  - {"src": "/images/projects/inventory-health-dashboard/overstock-dead-stock.webp", "alt": "Overstock & Dead Stock page: tied-up capital of 1bn (16.8%), split by category and warehouse, stock value by days since last sale and the items holding the most cash", "caption": "Overstock & Dead Stock page: where cash is stuck, and which items to return, discount, transfer or stop buying."}
+  - {"src": "/images/projects/inventory-health-dashboard/abc-xyz.webp", "alt": "ABC-XYZ page: SKU count, 12-month sales value and stock value per ABC-XYZ segment, a scatter of sales value vs demand variability and a recommended policy per segment", "caption": "ABC-XYZ page: nine segments, each with its own inventory policy."}
+visual: { type: image, src: /images/projects/inventory-health-dashboard/overview.webp, alt: "Inventory Health Overview page: stock value, 21.2 days of inventory, 17.2x turnover, 92.1% fill rate, 21bn lost sales and 1bn tied-up capital, with monthly stock vs days of inventory, a category × warehouse heatmap and lost sales by category" }
+---
+
+<Section n="01" eyebrow="Problem & objectives" title="Stock-outs and overstock," em="seen too late">
+
+A distributor holds thousands of SKU-warehouse positions, and planners tend to notice two problems only after the damage is done.
+
+**Stock-outs:** an item runs out because the order went in too late for the supplier's lead time, or because Ramadan demand was underestimated. Every unit customers order but cannot get is lost revenue. **Overstock and dead stock:** minimum order quantities, an optimistic seasonal buy or a product customers stopped buying leave money sitting in the warehouse instead of being available as working capital.
+
+**The goal:** one report that answers which items are about to run out given supplier lead time, which items are piling up and how much cash they hold, when to reorder and how much, which SKUs deserve the most attention, and how fast stock turns by category and warehouse.
+
+<Note>All data in this project is simulated. PT Arunika Niaga Nusantara is a fictional FMCG distributor, and every brand, product and supplier name is invented. The Python scripts in the repository regenerate the same dataset.</Note>
+
+</Section>
+
+<Section n="02" eyebrow="The data" title="A simulated distributor," em="with realistic mistakes">
+
+A day-by-day Python simulation covers **231 SKUs × 4 warehouses (736 positions)** in Jakarta, Surabaya, Medan and Makassar, with 20 suppliers and 8 categories, from 1 Dec 2024 to 30 Nov 2026.
+
+<Decisions items={[
+  { h: "Realistic demand", p: "A skewed base rate per SKU (a few SKUs make most of the revenue), day-of-week and payday effects, promotions, product growth and decline, and noise from a negative binomial daily draw." },
+  { h: "Ramadan and Lebaran", p: "A pre-Lebaran peak, strongest for syrup, cooking oil, sugar and flour, then a post-Lebaran dip and warehouse closures. Seasonal-only items such as kurma and cookie jars sell only before Lebaran." },
+  { h: "Suppliers that slip", p: "Each supplier has a quoted lead time of 4–30 days and a hidden real behaviour: delay bias, lead-time variability and the chance of a short shipment." },
+  { h: "A deliberately imperfect planner", p: "Weekly reviews with a forecast from 28-day average shipments, the quoted lead time plus a flat 12-day buffer, and the same ×1.4 Ramadan uplift for every affected item. Stock-outs and dead stock are not injected; they come out of these rules." },
+  { h: "What a real system records", p: "Unfulfilled demand appears as ordered vs shipped quantity, as on real order lines. Demand that cannot be served is lost, not back-ordered." }
+]} />
+
+</Section>
+
+<Section n="03" eyebrow="Approach & tools" title="From formulas to" em="a reorder list">
+
+<Tools items={["Python", "pandas", "NumPy", "Power BI", "DAX", "Power Query"]} />
+
+<Decisions items={[
+  { h: "ABC-XYZ classification", p: "ABC ranks SKUs by 12-month net sales (A up to 80% of cumulative value, B up to 95%, C the rest). XYZ uses the coefficient of variation of weekly demand over 52 weeks: X ≤ 0.5, Y ≤ 1.0, Z above 1.0. Each of the nine segments gets its own policy." },
+  { h: "Safety stock and reorder point", p: "SS = z × √(L × σd² + d² × σL²) and ROP = d × L + SS, using ordered (not shipped) demand and the supplier's actual lead times. The service level follows the ABC class: A 98%, B 95%, C 90%. An unreliable supplier automatically gets more buffer." },
+  { h: "How much to order", p: "Min-max with EOQ: EOQ = √(2DS / H), max stock = ROP + EOQ, and the suggested quantity fills the gap to max stock, rounded up to full cases and at least the supplier MOQ." },
+  { h: "Stock status rules", p: "Every position gets one status: Out of Stock, Seasonal Build, Dead Stock (no shipment in 90 days), Stock-out Risk (will run out before a new order arrives), Reorder Now, Overstock (over 60 days of cover) or Healthy." },
+  { h: "Star schema and DAX", p: "Sales, daily inventory and purchase-order facts around product, warehouse, supplier and calendar dimensions. Measures cover semi-additive stock value, days of inventory, turnover, fill rate, lost sales, tied-up capital and OTIF." },
+  { h: "Four pages", p: "Overview → Replenishment → Overstock & Dead Stock → ABC-XYZ, with warehouse, category and ABC class filters on every page." }
+]} />
+
+</Section>
+
+<Section n="04" eyebrow="Results" title="What the simulated data" em="shows" dark>
+
+<Results items={[
+  { v: "92.1%", text: "fill rate against a 95% target, about Rp 21 bn in lost sales over two years. It drops to about 88–90% around Ramadan and in the weeks after Lebaran, when trucks stop running during mudik." },
+  { v: "164 of 736", text: "SKU-warehouse positions are at or below their reorder point: 33 are already out of stock and 47 will run out before a new order could arrive." },
+  { v: "Rp 1.0 bn", text: "(16.8% of stock value) is tied up in dead stock and overstock. Most of the dead stock is Lebaran-only items (kurma, biscuit tins, cookie jars) left over from 2026, unsold for 257 days." },
+  { v: "68.8%", text: "supplier on-time in-full. The least reliable supplier delivers on time and in full only 32% of the time, so its items need more safety stock." }
+]} />
+
+<Cards items={[
+  "Overall, stock covers 21.2 days of inventory and turns 17.2× a year. A category × warehouse heatmap on the Overview page shows where stock moves slowest.",
+  "The reorder list tells planners what to buy, how much and from which warehouse — instead of a flat buffer that overbuys slow movers and underbuys items with unreliable suppliers.",
+  "The ABC-XYZ matrix turns 231 SKUs into nine policies, from automating stable high-value items to ordering erratic low-value items only on demand."
+]} />
+
+<Note>
+
+These findings come from the simulation's built-in imperfections. They show what the dashboard is designed to detect, not facts about a real company. Safety stock uses a trailing 13-week demand rate, which suits everyday items; seasonal items need a seasonal forecast, which is why they get a separate *Seasonal Build* status.
+
+</Note>
+
+</Section>

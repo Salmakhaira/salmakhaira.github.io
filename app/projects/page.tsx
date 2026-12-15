@@ -7,6 +7,7 @@ import { getProjects, toCard } from '@/lib/projects';
 export const metadata: Metadata = {
   title: 'All projects',
   description: 'Business intelligence, data analytics, automation, machine learning and data & web projects by Salma Khaira Almuna.',
+  alternates: { canonical: '/projects/' },
 };
 
 export default function ProjectsPage() {

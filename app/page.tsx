@@ -1,8 +1,27 @@
+import type { Metadata } from 'next';
 import { CompactCard, FeaturedCard } from '@/components/Cards';
 import Contact from '@/components/Contact';
 import { Container, Em, Eyebrow, Heading, Icon, Pill } from '@/components/ui';
 import { getFeatured, getProjects, toCard } from '@/lib/projects';
 import { capabilities, certifications, education, experience, research, ribbon, site, stats, tools } from '@/lib/site';
+
+export const metadata: Metadata = { alternates: { canonical: '/' } };
+
+// Tells search engines who this site is about (shown in Google's knowledge panel and rich results).
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  jobTitle: site.role,
+  url: `${site.url}/`,
+  image: `${site.url}/images/og.png`,
+  email: `mailto:${site.email}`,
+  address: { '@type': 'PostalAddress', addressLocality: 'Jakarta', addressCountry: 'ID' },
+  sameAs: [site.linkedin, site.github],
+  alumniOf: { '@type': 'CollegeOrUniversity', name: education.school },
+  worksFor: experience[0] ? { '@type': 'Organization', name: experience[0].company } : undefined,
+  knowsAbout: tools,
+};
 
 export default function Home() {
   const featured = getFeatured().map(toCard);
@@ -11,6 +30,7 @@ export default function Home() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
       {/* HERO */}
       <section className="pb-14 pt-10 sm:pb-20 sm:pt-14">
         <Container className="flex flex-wrap items-center gap-x-10 gap-y-12">

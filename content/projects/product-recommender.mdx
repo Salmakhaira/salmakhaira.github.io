@@ -1,6 +1,6 @@
 ---
 title: Product Recommendation System
-summary: A sentiment model on 11,000+ Indonesian Shopee reviews plus an XGBoost sales model, combined into product recommendations in a Streamlit app.
+summary: A sentiment model on 11,000+ Indonesian Shopee reviews plus a sales classifier, combined into product recommendations in a Streamlit app.
 category: Machine Learning
 tags: [Data Analytics]
 year: "2026"
@@ -24,7 +24,7 @@ overview: "Indonesian product reviews are full of slang and abbreviations, which
 contributions:
   - {"h": "Data collection", "p": "Scraped and cleaned 11,000+ Shopee electronics reviews with Sastrawi and TF-IDF."}
   - {"h": "Model comparison", "p": "Compared several sentiment and sales models before keeping the best of each."}
-  - {"h": "Two-model pipeline", "p": "A deep neural network scores sentiment and XGBoost predicts sales performance."}
+  - {"h": "Two-model pipeline", "p": "A deep neural network scores sentiment, and a Logistic Regression classifier (chosen over XGBoost and Random Forest) predicts high vs low sellers."}
   - {"h": "Deployment", "p": "Shipped as a Streamlit app that anyone can use without running code."}
 gallery:
   - {"src": "/images/projects/product-recommender/model-comparison.webp", "alt": "Sentiment model comparison: F1-score and ROC-AUC for Logistic Regression, Random Forest, SVM and DNN", "caption": "Four sentiment models compared: the DNN had the best F1 (0.986). Only about 3% of reviews are negative, so catching them is the hard part: 7 of 39 in the test set."}
@@ -44,7 +44,7 @@ Indonesian e-commerce reviews are informal, full of slang and abbreviations. The
 <Decisions items={[
   { h: "Collect and clean", p: "Scraped 11,000+ Shopee electronics reviews, then normalised the Indonesian text with Sastrawi and TF-IDF features." },
   { h: "Compare models", p: "Evaluated several sentiment models and several sales classifiers side by side before keeping the best of each." },
-  { h: "Two models, one decision", p: "A deep neural network classifies sentiment; an XGBoost model predicts sales performance. Both feed the recommendation." },
+  { h: "Two models, one decision", p: "A deep neural network classifies sentiment; a Logistic Regression classifier, picked after comparing it with XGBoost and Random Forest, predicts whether a product is a high or low seller. Both feed the recommendation." },
   { h: "Ship it", p: "Deployed as a Streamlit app so anyone can explore sentiment trends and recommendations without running code." }
 ]} />
 

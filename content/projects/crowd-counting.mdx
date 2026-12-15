@@ -1,6 +1,6 @@
 ---
 title: Crowd Counting with CNN
-summary: A multi-column CNN that turns a crowd photo into a density map and estimates the head count, with a test error of about 7.6 people per image.
+summary: A multi-column CNN that turns a crowd photo into a density map and estimates the head count. Re-checking the evaluation, I found and corrected a scaling bug in my original error figure.
 category: Machine Learning
 tags: []
 year: "2024"
@@ -10,21 +10,21 @@ tools: [Python, PyTorch, MCNN, OpenCV, SciPy]
 meta:
   - { k: Type, v: Academic project }
   - { k: Dataset, v: ShanghaiTech Part B }
-overview: "Counting people in a crowded public space by hand is slow and inaccurate. I trained a multi-column CNN that turns a photo into a density map and estimates the head count from it."
+overview: "Counting people in a crowded public space by hand is slow and inaccurate. I trained a multi-column CNN that turns a photo into a density map and estimates the head count from it. The corrected test error is about 60 people per image, well behind the 26.4 reported in the original MCNN paper, so this is a learning project rather than a finished model."
 contributions:
   - {"h": "Data preparation", "p": "Converted ShanghaiTech head annotations into Gaussian density maps for training."}
   - {"h": "Model", "p": "Implemented a multi-column CNN (MCNN) in PyTorch, with three columns for small, medium and large heads."}
   - {"h": "Training", "p": "Combined loss weighting the density map (0.8) and the total count (0.2), trained for 15 epochs."}
-  - {"h": "Evaluation", "p": "Measured mean absolute error on separate validation and test sets."}
+  - {"h": "Evaluation", "p": "Measured mean absolute error on separate validation and test sets. A later review found the code averaged the error per batch and then divided by the number of images again, so the 7.63 I first reported was about 1/8 of the real value."}
 stats:
-  - { v: "7.63", l: mean absolute error on the test set (people per image) }
-  - { v: "7.27", l: best validation MAE }
+  - { v: "≈ 60", l: "test MAE, people per image (corrected)" }
+  - { v: "26.4", l: "MCNN paper's MAE on the same dataset" }
   - { v: "15", l: training epochs }
-highlight: { v: "MAE 7.63", l: people per test image }
+highlight: { v: "MAE ≈ 60", l: "people per test image (corrected)" }
 links:
   - { label: GitHub, href: "https://github.com/Salmakhaira/Crowd-Counting-Deep-Learning" }
-  - { label: Project poster, href: "/images/projects/crowd-counting/poster.webp" }
+  - { label: "Project poster (original, uncorrected numbers)", href: "/images/projects/crowd-counting/poster.webp" }
 gallery:
-  - {"src": "/images/projects/crowd-counting/training-curves.webp", "alt": "Training and validation loss and MAE over 15 epochs", "caption": "Loss and MAE drop fast and level off, with validation tracking training (no clear overfitting)."}
+  - {"src": "/images/projects/crowd-counting/training-curves.webp", "alt": "Training and validation loss and MAE over 15 epochs", "caption": "Loss and MAE drop fast and level off, with validation tracking training. The MAE axis has the same scaling bug, so real values are about 8 times higher; the shape of the curves is unaffected."}
 visual: { type: image, src: /images/projects/crowd-counting/density-map.webp, alt: "Street crowd photo with 195 annotated people next to its density map" }
 ---

@@ -16,13 +16,11 @@ try {
   const page = await browser.newPage();
   await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60_000 });
 
+  // The sleep page and the app are both drawn by JavaScript after
+  // domcontentloaded, so keep polling for either one. isVisible() never
+  // waits, so a single check right after goto() used to miss the wake button
+  // on a sleeping app, and the run then timed out.
   const wake = page.getByRole('button', { name: WAKE_BUTTON });
-  if (await wake.isVisible({ timeout: 15_000 }).catch(() => false)) {
-    console.log('App was asleep, waking it up…');
-    await wake.click();
-  } else {
-    console.log('App was awake.');
-  }
 
   // The app itself renders inside an iframe on *.streamlit.app.
   const ready = async () => {
@@ -31,11 +29,19 @@ try {
     }
     return false;
   };
-  const deadline = Date.now() + 240_000;
+
+  let clicked = false;
+  const deadline = Date.now() + 300_000;
   while (!(await ready())) {
-    if (Date.now() > deadline) throw new Error(`"${READY_TEXT}" did not appear within 4 minutes`);
+    if (Date.now() > deadline) throw new Error(`"${READY_TEXT}" did not appear within 5 minutes`);
+    if (await wake.isVisible().catch(() => false)) {
+      console.log(clicked ? 'Wake button is back, pressing it again.' : 'App was asleep, waking it up.');
+      await wake.click().catch(() => {});
+      clicked = true;
+    }
     await page.waitForTimeout(5_000);
   }
+  if (!clicked) console.log('App was awake.');
   // Stay a little so the visit registers as an active session.
   await page.waitForTimeout(20_000);
   console.log('App is up.');
